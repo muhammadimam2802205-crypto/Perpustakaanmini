@@ -11,9 +11,11 @@ class DendaController extends Controller
     public function index()
     {
         $dataDenda = Pengembalian::with(['buku', 'member', 'admin'])
-            ->where('denda', '>', 0)
+            ->orderBy('created_at', 'desc') // urutkan dari terbaru
             ->get();
         
-        return view('admin.denda.index', compact('dataDenda'));
+        $totalDenda = $dataDenda->sum('denda'); // total seluruh denda
+        
+        return view('admin.denda.index', compact('dataDenda', 'totalDenda'));
     }
 }

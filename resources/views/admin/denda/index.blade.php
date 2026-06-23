@@ -5,35 +5,54 @@
 
 @section('admin-content')
     <div class="p-4 mt-5">
-        <caption>List of Denda</caption>
+        @if(session('success'))
+            <div class="alert alert-success">{{ session('success') }}</div>
+        @endif
+        @if(session('error'))
+            <div class="alert alert-danger">{{ session('error') }}</div>
+        @endif
+
+        <div class="mt-5 alert alert-primary" role="alert">
+            List Denda - Semua Transaksi
+        </div>
+
+        <!-- Total Seluruh Denda -->
+        <div class="alert alert-info">
+            <strong>Total Seluruh Denda: </strong> Rp {{ number_format($totalDenda, 0, ',', '.') }}
+        </div>
+
         <div class="table-responsive mt-3">
             <table class="table table-striped table-hover">
                 <thead class="text-center">
                     <tr>
-                        <th class="bg-primary text-light">Id Buku</th>
+                        <th class="bg-primary text-light">Nama Member</th>
                         <th class="bg-primary text-light">Judul Buku</th>
-                        <th class="bg-primary text-light">Nisn</th>
-                        <th class="bg-primary text-light">Nama Siswa</th>
-                        <th class="bg-primary text-light">Jurusan</th>
-                        <th class="bg-primary text-light">Nama Admin</th>
-                        <th class="bg-primary text-light">Hari Pengembalian</th>
-                        <th class="bg-primary text-light">Keterlambatan</th>
-                        <th class="bg-primary text-light">Denda</th>
+                        <th class="bg-primary text-light">Jumlah Denda</th>
+                        <th class="bg-primary text-light">Status Denda</th>
+                        <th class="bg-primary text-light">Tanggal</th>
                     </tr>
                 </thead>
-                @foreach($dataDenda as $item)
-                <tr>
-                    <td>{{ $item->id_buku }}</td>
-                    <td>{{ $item->buku->judul ?? '-' }}</td>
-                    <td>{{ $item->nisn }}</td>
-                    <td>{{ $item->member->nama ?? '-' }}</td>
-                    <td>{{ $item->member->jurusan ?? '-' }}</td>
-                    <td>{{ $item->admin->nama_admin ?? '-' }}</td>
-                    <td>{{ $item->buku_kembali }}</td>
-                    <td>{{ $item->keterlambatan }}</td>
-                    <td>{{ $item->denda }}</td>
-                </tr>
-                @endforeach
+                <tbody>
+                    @forelse($dataDenda as $item)
+                        <tr>
+                            <td>{{ $item->member->nama ?? '-' }}</td>
+                            <td>{{ $item->buku->judul ?? '-' }}</td>
+                            <td>Rp {{ number_format($item->denda, 0, ',', '.') }}</td>
+                            <td>
+                                @if($item->denda > 0)
+                                    <span class="badge bg-warning text-dark">Belum Lunas</span>
+                                @else
+                                    <span class="badge bg-success">Lunas</span>
+                                @endif
+                            </td>
+                            <td>{{ $item->buku_kembali ? \Carbon\Carbon::parse($item->buku_kembali)->format('d-m-Y') : '-' }}</td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="text-center">Tidak ada data denda.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
             </table>
         </div>
     </div>

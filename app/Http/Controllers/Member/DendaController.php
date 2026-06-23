@@ -14,7 +14,7 @@ class DendaController extends Controller
         $nisn = Session::get('member.nisn');
         $dataDenda = Pengembalian::with(['buku', 'member', 'admin'])
             ->where('nisn', $nisn)
-            ->where('denda', '>', 0)
+            ->orderBy('created_at', 'desc') // urut dari terbaru
             ->get();
         
         return view('member.denda.index', compact('dataDenda'));

@@ -115,12 +115,15 @@
                         <span class="input-group-text">Nisn</span>
                         <input type="number" name="nisn" class="form-control" value="{{ $dataSiswa['nisn'] }}" readonly>
                     </div>
-                    <select name="id_admin" class="form-select" required>
-                        <option selected>Pilih id admin</option>
-                        @foreach($admin as $item)
-                            <option value="{{ $item->id }}">{{ $item->id }} - {{ $item->nama_admin }}</option>
-                        @endforeach
-                    </select>
+                    <select name="id_admin" required>
+    <option value="">Pilih id admin</option>
+
+    @foreach($admin as $a)
+        <option value="{{ $a->id_admin }}">
+            {{ $a->nama }}
+        </option>
+    @endforeach
+</select>
                     <div class="input-group mb-3 mt-3">
                         <span class="input-group-text">Tanggal pinjam</span>
                         <input type="date" name="tgl_peminjaman" class="form-control" id="tgl_peminjaman" required>

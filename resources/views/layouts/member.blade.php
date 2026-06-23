@@ -2,6 +2,7 @@
 @extends('layouts.app')
 
 @section('content')
+    <!-- Navbar -->
     <nav class="navbar fixed-top bg-body-tertiary shadow-sm">
         <div class="container-fluid p-3">
             <a class="navbar-brand" href="#">
@@ -36,10 +37,55 @@
         </div>
     </nav>
 
-    <div class="mt-5 p-4">
-        @yield('member-content')
+    <!-- Sidebar + Main Content -->
+    <div class="container-fluid mt-5 pt-4">
+        <div class="row">
+            <!-- Sidebar -->
+            <aside class="col-md-3 col-lg-2 d-md-block bg-light sidebar shadow-sm" style="min-height: 100vh; padding-top: 20px;">
+                <div class="position-sticky">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('member.dashboard') ? 'active fw-bold text-primary' : '' }}" 
+                               href="{{ route('member.dashboard') }}">
+                                <i class="fas fa-home"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('member.buku.*') ? 'active fw-bold text-primary' : '' }}" 
+                               href="{{ route('member.buku.index') }}">
+                                <i class="fas fa-book"></i> Daftar Buku
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('member.peminjaman.*') ? 'active fw-bold text-primary' : '' }}" 
+                               href="{{ route('member.peminjaman.index') }}">
+                                <i class="fas fa-hand-holding"></i> Peminjaman
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('member.pengembalian.*') ? 'active fw-bold text-primary' : '' }}" 
+                               href="{{ route('member.pengembalian.index') }}">
+                                <i class="fas fa-undo-alt"></i> Pengembalian
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('member.denda.*') ? 'active fw-bold text-primary' : '' }}" 
+                               href="{{ route('member.denda.index') }}">
+                                <i class="fas fa-coins"></i> Denda
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="col-md-9 col-lg-10 ms-sm-auto px-md-4">
+                @yield('member-content')
+            </main>
+        </div>
     </div>
 
+    <!-- Footer -->
     <footer class="shadow-lg bg-subtle p-3">
         <div class="container-fluid d-flex justify-content-between">
             <p class="mt-2">Created by <span class="text-primary">Mangandaralam Sakti</span> © 2023</p>

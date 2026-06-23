@@ -10,6 +10,42 @@
         Selamat datang admin - <span class="fw-bold text-capitalize">{{ $adminName }}</span> di Dashboard CuyPerpus
     </div>
 
+    <!-- Statistik Dashboard (KARTU) -->
+    <div class="row mt-4 g-3">
+        <div class="col-md-3 col-6">
+            <div class="card text-white bg-primary h-100">
+                <div class="card-body text-center">
+                    <h3 class="card-title">{{ $totalBuku }}</h3>
+                    <p class="card-text mb-0">Total Buku</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card text-white bg-success h-100">
+                <div class="card-body text-center">
+                    <h3 class="card-title">{{ $totalMember }}</h3>
+                    <p class="card-text mb-0">Total Member</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card text-white bg-warning h-100">
+                <div class="card-body text-center">
+                    <h3 class="card-title">{{ $totalPeminjaman }}</h3>
+                    <p class="card-text mb-0">Total Peminjaman</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card text-white bg-info h-100">
+                <div class="card-body text-center">
+                    <h3 class="card-title">{{ $totalPengembalian }}</h3>
+                    <p class="card-text mb-0">Total Pengembalian</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="mt-4 p-3">
         <div class="d-flex flex-wrap justify-content-center gap-2">
             <div class="cardImg">
