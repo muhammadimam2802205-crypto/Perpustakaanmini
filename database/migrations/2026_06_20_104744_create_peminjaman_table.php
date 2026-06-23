@@ -1,4 +1,3 @@
-// database/migrations/2024_01_01_000005_create_peminjaman_table.php
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -16,11 +15,27 @@ return new class extends Migration
             $table->unsignedBigInteger('id_admin');
             $table->date('tgl_peminjaman');
             $table->date('tgl_pengembalian');
+            $table->enum('status', ['Dipinjam', 'Dikembalikan'])->default('Dipinjam');
             $table->timestamps();
+            $table->softDeletes();
             
-            $table->foreign('id_buku')->references('id_buku')->on('buku')->onDelete('cascade');
-            $table->foreign('nisn')->references('nisn')->on('member')->onDelete('cascade');
-            $table->foreign('id_admin')->references('id')->on('admin')->onDelete('cascade');
+            $table->foreign('id_buku')
+                  ->references('id_buku')
+                  ->on('buku')
+                  ->onDelete('cascade')
+                  ->onUpdate('cascade');
+                  
+            $table->foreign('nisn')
+                  ->references('nisn')
+                  ->on('member')
+                  ->onDelete('cascade')
+                  ->onUpdate('cascade');
+                  
+            $table->foreign('id_admin')
+                  ->references('id')
+                  ->on('admin')
+                  ->onDelete('cascade')
+                  ->onUpdate('cascade');
         });
     }
 

@@ -1,4 +1,3 @@
-// database/migrations/2024_01_01_000006_create_pengembalian_table.php
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -16,14 +15,35 @@ return new class extends Migration
             $table->integer('nisn');
             $table->unsignedBigInteger('id_admin');
             $table->date('buku_kembali');
-            $table->enum('keterlambatan', ['YA', 'TIDAK']);
-            $table->integer('denda');
+            $table->enum('keterlambatan', ['YA', 'TIDAK'])->default('TIDAK');
+            $table->integer('denda')->default(0);
+            $table->enum('status_denda', ['Lunas', 'Belum Lunas'])->default('Lunas');
             $table->timestamps();
+            $table->softDeletes();
             
-            $table->foreign('id_peminjaman')->references('id')->on('peminjaman')->onDelete('cascade');
-            $table->foreign('id_buku')->references('id_buku')->on('buku')->onDelete('cascade');
-            $table->foreign('nisn')->references('nisn')->on('member')->onDelete('cascade');
-            $table->foreign('id_admin')->references('id')->on('admin')->onDelete('cascade');
+            $table->foreign('id_peminjaman')
+                  ->references('id')
+                  ->on('peminjaman')
+                  ->onDelete('cascade')
+                  ->onUpdate('cascade');
+                  
+            $table->foreign('id_buku')
+                  ->references('id_buku')
+                  ->on('buku')
+                  ->onDelete('cascade')
+                  ->onUpdate('cascade');
+                  
+            $table->foreign('nisn')
+                  ->references('nisn')
+                  ->on('member')
+                  ->onDelete('cascade')
+                  ->onUpdate('cascade');
+                  
+            $table->foreign('id_admin')
+                  ->references('id')
+                  ->on('admin')
+                  ->onDelete('cascade')
+                  ->onUpdate('cascade');
         });
     }
 

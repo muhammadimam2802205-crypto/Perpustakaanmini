@@ -55,7 +55,7 @@
             </div>
 
             <div class="col input-group mb-2">
-                <label class="input-group-text">Gender</label>
+                <label class="input-group-text">Email</label>
                 <select class="form-select" name="jenis_kelamin">
                     <option>Choose</option>
                     <option value="Laki laki">Laki laki</option>

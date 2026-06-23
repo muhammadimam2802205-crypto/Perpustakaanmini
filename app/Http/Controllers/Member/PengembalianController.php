@@ -14,6 +14,7 @@ class PengembalianController extends Controller
         $nisn = Session::get('member.nisn');
         $dataPengembalian = Pengembalian::with(['buku', 'member', 'admin'])
             ->where('nisn', $nisn)
+            ->orderBy('created_at', 'desc')
             ->get();
         
         return view('member.pengembalian.index', compact('dataPengembalian'));
