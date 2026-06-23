@@ -12,22 +12,22 @@ class Buku extends Model
     protected $keyType = 'string';
     
     protected $fillable = [
-        'cover', 'id_buku', 'kategori', 'judul', 'pengarang', 
-        'penerbit', 'tahun_terbit', 'jumlah_halaman', 'buku_deskripsi'
+        'cover',
+        'id_buku',
+        'kategori',
+        'judul',
+        'pengarang',
+        'penerbit',
+        'tahun_terbit',
+        'jumlah_halaman',
+        'buku_deskripsi',
+        'stok',        // Tambahkan ini
+        'status',      // Tambahkan ini
     ];
     
-    public function kategoriBuku()
-    {
-        return $this->belongsTo(KategoriBuku::class, 'kategori', 'kategori');
-    }
-    
+    // Relasi ke peminjaman
     public function peminjaman()
     {
         return $this->hasMany(Peminjaman::class, 'id_buku', 'id_buku');
-    }
-    
-    public function pengembalian()
-    {
-        return $this->hasMany(Pengembalian::class, 'id_buku', 'id_buku');
     }
 }
